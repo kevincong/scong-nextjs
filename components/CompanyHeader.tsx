@@ -10,7 +10,7 @@ const nav = [
 
 export function CompanyHeader() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-neutral-200 bg-white p-3">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-neutral-200 bg-white p-2 md:p-3">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-4 px-3 lg:justify-start">
         <Link href="/" aria-label="scong home">
           <Image src="/favicon.ico" width={40} height={40} alt="Scong logo" unoptimized />
@@ -21,7 +21,7 @@ export function CompanyHeader() {
               <li key={href}>
                 <a
                   href={href}
-                  className="rounded px-2 py-1 text-neutral-900 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600"
+                  className="inline-block rounded px-2 py-3 text-neutral-900 hover:text-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600"
                 >
                   {label}
                 </a>

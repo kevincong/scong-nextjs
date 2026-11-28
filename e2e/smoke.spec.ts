@@ -29,3 +29,24 @@ test('unknown route shows the 404 page', async ({ page }) => {
   await page.goto('/does-not-exist')
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
 })
+
+test('no horizontal overflow on any route', async ({ page }) => {
+  for (const route of ['/', '/company', '/resume']) {
+    await page.goto(route, { waitUntil: 'networkidle' })
+    const [scrollWidth, innerWidth] = await page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      window.innerWidth,
+    ])
+    expect(scrollWidth, route).toBeLessThanOrEqual(innerWidth)
+  }
+})
+
+test('company links and buttons are comfortable tap targets', async ({ page }) => {
+  await page.goto('/company')
+  const targets = page.locator('header a, main a')
+  const count = await targets.count()
+  for (let i = 0; i < count; i++) {
+    const box = await targets.nth(i).boundingBox()
+    expect(box?.height ?? 0, `target #${i}`).toBeGreaterThanOrEqual(40)
+  }
+})

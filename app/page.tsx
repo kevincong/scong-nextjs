@@ -4,7 +4,7 @@ import { SocialLinks } from '@/components/SocialLinks'
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center py-2">
+    <div className="flex min-h-svh flex-col items-center justify-center py-2">
       <div className="fixed inset-0 -z-10 brightness-50">
         <Image
           src="home-bg"
