@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/roboto';
+
+@theme {
+  --font-sans: 'Roboto Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-surface: #f8f9fa;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Anchored sections must clear the fixed header. */
+[id] {
+  scroll-margin-top: 4.5rem;
+}

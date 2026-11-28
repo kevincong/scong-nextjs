@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test'
+
+test('home page lists social links', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Welcome to scong.ca')
+  await expect(page.getByRole('link', { name: 'GitHub' })).toBeVisible()
+})
+
+test('company page renders sections and nav anchors resolve', async ({ page }) => {
+  await page.goto('/company')
+  await expect(page).toHaveTitle(/Photography & Design Services/)
+  for (const id of ['hero', 'design-section', 'photography-section', 'contact-section']) {
+    await expect(page.locator(`#${id}`)).toHaveCount(1)
+  }
+  await expect(page.getByRole('link', { name: 'Email Us' })).toHaveAttribute('href', /^mailto:/)
+})
+
+test('images load without errors', async ({ page }) => {
+  const failed: string[] = []
+  page.on('response', (r) => {
+    if (r.status() >= 400) failed.push(`${r.status()} ${r.url()}`)
+  })
+  for (const route of ['/', '/company', '/resume'])
+    await page.goto(route, { waitUntil: 'networkidle' })
+  expect(failed).toEqual([])
+})
+
+test('unknown route shows the 404 page', async ({ page }) => {
+  await page.goto('/does-not-exist')
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
+})

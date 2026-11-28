@@ -108,3 +108,10 @@ dist
 
 # OS X
 .DS_Store
+
+# test output
+/playwright-report
+/test-results
+/out
+*.tsbuildinfo
+next-env.d.ts
