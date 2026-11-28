@@ -16,7 +16,7 @@ export function CompanyHeader() {
           <Image src="/favicon.ico" width={40} height={40} alt="Scong logo" unoptimized />
         </Link>
         <nav aria-label="Primary">
-          <ul className="flex items-center gap-1 lg:ml-8">
+          <ul className="flex items-center gap-1">
             {nav.map(({ href, label }) => (
               <li key={href}>
                 <a

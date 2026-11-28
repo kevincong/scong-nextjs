@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 const instagram = socialLinks.find((l) => l.id === 'instagram')!
 
-const h2 = 'mb-6 text-3xl text-[#333] md:text-5xl'
+const h2 = 'mb-6 text-3xl leading-[1.2] text-[#333] md:text-5xl'
 const body = 'text-base leading-[1.8] text-[#444] md:text-[1.2rem]'
 
 export default function Company() {
@@ -27,8 +27,8 @@ export default function Company() {
           className="relative flex h-screen items-center justify-center text-white"
         >
           <Image src="hero" alt="" fill priority sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-black/30" />
-          <div className="relative z-10 max-w-5xl p-8 text-center">
+          <div className="absolute inset-0 bg-black/15" />
+          <div className="relative z-10 max-w-7xl p-8 text-center">
             <h1 className="mb-4 text-5xl font-bold">Welcome!</h1>
             <p className="mb-8 text-xl font-light">
               At SCONG, we offer a unique blend of professional photography and design services
@@ -46,8 +46,8 @@ export default function Company() {
         <section id="design-section" className="relative h-screen min-h-[32rem] overflow-hidden">
           <Image src="design" alt="" fill sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-white/30" />
-          <div className="absolute inset-x-0 bottom-0 z-10 bg-white/50 py-12 md:py-16">
-            <div className="mx-auto max-w-[1200px] px-6 text-center md:px-8 md:text-left">
+          <div className="absolute inset-x-0 bottom-0 z-10 bg-white/50 px-6 py-12 md:inset-x-8 md:bottom-8 md:px-16 md:py-16">
+            <div className="mx-auto max-w-[1200px] text-center md:text-left">
               <h2 className={h2}>Home Design</h2>
               <p className={`${body} mb-8 max-w-[800px]`}>
                 Our home design services provide custom graphic solutions, from branding and logo
