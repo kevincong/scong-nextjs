@@ -61,3 +61,18 @@ test('home social links stay on one row with 44px+ tap targets', async ({ page }
     expect(b.y).toBeCloseTo(boxes[0]!.y, 0)
   }
 })
+
+test('company panels keep breathing room on short landscape screens', async ({ page }) => {
+  await page.setViewportSize({ width: 844, height: 390 })
+  await page.goto('/company')
+  for (const id of ['design-section', 'photography-section']) {
+    const section = (await page.locator(`#${id}`).boundingBox())!
+    const heading = (await page.locator(`#${id} h2`).boundingBox())!
+    const button = (await page.locator(`#${id} a`).last().boundingBox())!
+    expect(heading.y - section.y, `${id} heading top gap`).toBeGreaterThanOrEqual(24)
+    expect(
+      section.y + section.height - (button.y + button.height),
+      `${id} bottom gap`,
+    ).toBeGreaterThanOrEqual(24)
+  }
+})
