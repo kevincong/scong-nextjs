@@ -50,3 +50,14 @@ test('company links and buttons are comfortable tap targets', async ({ page }) =
     expect(box?.height ?? 0, `target #${i}`).toBeGreaterThanOrEqual(40)
   }
 })
+
+test('home social links stay on one row with 44px+ tap targets', async ({ page }) => {
+  await page.goto('/')
+  const links = page.locator('main ul a')
+  const boxes = await Promise.all((await links.all()).map(async (l) => (await l.boundingBox())!))
+  expect(boxes).toHaveLength(5)
+  for (const b of boxes) {
+    expect(b.width).toBeGreaterThanOrEqual(44)
+    expect(b.y).toBeCloseTo(boxes[0]!.y, 0)
+  }
+})
