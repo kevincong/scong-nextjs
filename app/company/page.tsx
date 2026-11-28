@@ -24,13 +24,13 @@ export default function Company() {
         {/* Hero */}
         <section
           id="hero"
-          className="relative flex h-screen items-center justify-center text-white"
+          className="relative flex min-h-svh items-center justify-center py-24 text-white"
         >
           <Image src="hero" alt="" fill priority sizes="100vw" className="object-cover" />
           <div className="absolute inset-0 bg-black/15" />
-          <div className="relative z-10 max-w-7xl p-8 text-center">
-            <h1 className="mb-4 text-5xl font-bold">Welcome!</h1>
-            <p className="mb-8 text-xl font-light">
+          <div className="relative z-10 max-w-7xl px-6 text-center md:p-8">
+            <h1 className="mb-4 text-4xl font-bold md:text-5xl">Welcome!</h1>
+            <p className="mb-8 text-lg font-light md:text-xl">
               At SCONG, we offer a unique blend of professional photography and design services
               tailored to both personal and commercial needs. With a creative eye and attention to
               detail, we specialize in capturing life&apos;s most meaningful moments and
@@ -43,10 +43,15 @@ export default function Company() {
         </section>
 
         {/* Design */}
-        <section id="design-section" className="relative h-screen min-h-[32rem] overflow-hidden">
-          <Image src="design" alt="" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-white/30" />
-          <div className="absolute inset-x-0 bottom-0 z-10 bg-white/50 px-6 py-12 md:inset-x-8 md:bottom-8 md:px-16 md:py-16">
+        <section
+          id="design-section"
+          className="relative overflow-hidden md:h-screen md:min-h-[32rem]"
+        >
+          <div className="relative h-[45svh] md:absolute md:inset-0 md:h-auto">
+            <Image src="design" alt="" fill sizes="100vw" className="object-cover" />
+            <div className="absolute inset-0 hidden bg-white/30 md:block" />
+          </div>
+          <div className="relative z-10 bg-white px-6 py-10 md:absolute md:inset-x-8 md:bottom-8 md:bg-white/50 md:px-16 md:py-16">
             <div className="mx-auto max-w-[1200px] text-center md:text-left">
               <h2 className={h2}>Home Design</h2>
               <p className={`${body} mb-8 max-w-[800px]`}>
@@ -63,12 +68,20 @@ export default function Company() {
         {/* Photography */}
         <section
           id="photography-section"
-          className="relative h-screen min-h-[32rem] overflow-hidden"
+          className="relative overflow-hidden md:h-screen md:min-h-[32rem]"
         >
-          <Image src="photography" alt="" fill sizes="100vw" className="object-cover" />
-          <div className="absolute inset-0 bg-white/20" />
-          <div className="absolute inset-x-0 bottom-0 z-10 flex items-center bg-white/50 py-12 text-center md:inset-y-0 md:left-auto md:w-1/2 md:py-0 md:text-left lg:w-2/5">
-            <div className="mx-auto max-w-[600px] px-6 md:px-8 lg:px-16">
+          <div className="relative h-[50svh] md:absolute md:inset-0 md:h-auto">
+            <Image
+              src="photography"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-[35%_center] md:object-center"
+            />
+            <div className="absolute inset-0 hidden bg-white/20 md:block" />
+          </div>
+          <div className="relative z-10 bg-white px-6 py-10 text-center md:absolute md:inset-y-0 md:right-0 md:flex md:w-1/2 md:items-center md:bg-white/50 md:px-0 md:py-0 md:text-left lg:w-2/5">
+            <div className="mx-auto max-w-[600px] md:px-8 lg:px-16">
               <h2 className={h2}>Photography &amp; Cinematography</h2>
               <p className={`${body} mb-8`}>
                 Our photography &amp; cinematography services cover a wide range of areas including
@@ -91,7 +104,7 @@ export default function Company() {
         >
           <div className="mx-auto max-w-2xl px-6">
             <h2 className={h2}>Contact Us</h2>
-            <p className="mb-8 text-xl font-light text-[#666]">
+            <p className="mb-8 text-lg font-light text-[#666] md:text-xl">
               Ready to bring your vision to life? We&apos;d love to hear from you.
             </p>
             <ButtonLink href={`mailto:${site.email}`} variant="primary" className="px-8 py-4">

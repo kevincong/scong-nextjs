@@ -29,3 +29,35 @@ test('unknown route shows the 404 page', async ({ page }) => {
   await page.goto('/does-not-exist')
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
 })
+
+test('no horizontal overflow on any route', async ({ page }) => {
+  for (const route of ['/', '/company', '/resume']) {
+    await page.goto(route, { waitUntil: 'networkidle' })
+    const [scrollWidth, innerWidth] = await page.evaluate(() => [
+      document.documentElement.scrollWidth,
+      window.innerWidth,
+    ])
+    expect(scrollWidth, route).toBeLessThanOrEqual(innerWidth)
+  }
+})
+
+test('company links and buttons are comfortable tap targets', async ({ page }) => {
+  await page.goto('/company')
+  const targets = page.locator('header a, main a')
+  const count = await targets.count()
+  for (let i = 0; i < count; i++) {
+    const box = await targets.nth(i).boundingBox()
+    expect(box?.height ?? 0, `target #${i}`).toBeGreaterThanOrEqual(40)
+  }
+})
+
+test('home social links stay on one row with 44px+ tap targets', async ({ page }) => {
+  await page.goto('/')
+  const links = page.locator('main ul a')
+  const boxes = await Promise.all((await links.all()).map(async (l) => (await l.boundingBox())!))
+  expect(boxes).toHaveLength(5)
+  for (const b of boxes) {
+    expect(b.width).toBeGreaterThanOrEqual(44)
+    expect(b.y).toBeCloseTo(boxes[0]!.y, 0)
+  }
+})
