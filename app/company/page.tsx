@@ -45,13 +45,13 @@ export default function Company() {
         {/* Design */}
         <section
           id="design-section"
-          className="relative overflow-hidden md:h-screen md:min-h-[32rem]"
+          className="relative overflow-hidden md:flex md:min-h-screen md:items-end"
         >
           <div className="relative h-[45svh] md:absolute md:inset-0 md:h-auto">
             <Image src="design" alt="" fill sizes="100vw" className="object-cover" />
             <div className="absolute inset-0 hidden bg-white/30 md:block" />
           </div>
-          <div className="relative z-10 bg-white px-6 py-10 md:absolute md:inset-x-8 md:bottom-8 md:bg-white/50 md:px-16 md:py-16">
+          <div className="relative z-10 bg-white px-6 py-10 md:mx-8 md:mb-8 md:flex-1 md:bg-white/50 md:px-16 md:py-16">
             <div className="mx-auto max-w-[1200px] text-center md:text-left">
               <h2 className={h2}>Home Design</h2>
               <p className={`${body} mb-8 max-w-[800px]`}>
@@ -68,7 +68,7 @@ export default function Company() {
         {/* Photography */}
         <section
           id="photography-section"
-          className="relative overflow-hidden md:h-screen md:min-h-[32rem]"
+          className="relative overflow-hidden md:flex md:min-h-screen"
         >
           <div className="relative h-[50svh] md:absolute md:inset-0 md:h-auto">
             <Image
@@ -80,7 +80,7 @@ export default function Company() {
             />
             <div className="absolute inset-0 hidden bg-white/20 md:block" />
           </div>
-          <div className="relative z-10 bg-white px-6 py-10 text-center md:absolute md:inset-y-0 md:right-0 md:flex md:w-1/2 md:items-center md:bg-white/50 md:px-0 md:py-0 md:text-left lg:w-2/5">
+          <div className="relative z-10 bg-white px-6 py-10 text-center md:ml-auto md:flex md:w-1/2 md:items-center md:bg-white/50 md:px-0 md:py-12 md:text-left lg:w-2/5">
             <div className="mx-auto max-w-[600px] md:px-8 lg:px-16">
               <h2 className={h2}>Photography &amp; Cinematography</h2>
               <p className={`${body} mb-8`}>
