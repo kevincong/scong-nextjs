@@ -4,7 +4,7 @@ Source for [scong.ca](https://scong.ca), built with Next.js (App Router), React 
 
 ## Getting started
 
-Requires Node 20.9+ (see `.nvmrc`).
+Node 26 LTS is recommended (see `.nvmrc`); Node 20.9+ is supported.
 
 ```bash
 npm ci
