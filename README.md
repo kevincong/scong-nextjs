@@ -26,6 +26,10 @@ npm run dev
 
 Run `npm run build` before `npm run test:e2e`. If Playwright's browser isn't downloaded, set `PW_CHROMIUM_PATH` to a local Chromium binary.
 
+## TypeScript versions
+
+`npm run typecheck` uses the native TypeScript 7 compiler, installed as `typescript7`. The `typescript` package is kept on 6.x because tools that use TypeScript's JS API, such as `typescript-eslint` (via `eslint-config-next`) and Next itself, don't support 7 yet. Once `typescript-eslint` supports TypeScript 7, drop `typescript7`, upgrade `typescript` and point `typecheck` back at `tsc`.
+
 ## Project layout
 
 - `app/` — routes (`/`, `/company`, `/resume`), layout, metadata, robots and sitemap

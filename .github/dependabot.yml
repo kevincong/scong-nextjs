@@ -7,6 +7,11 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # `typescript` stays on 6.x for tools that need its JS API (typescript-eslint, Next).
+      # TypeScript 7 is installed separately as `typescript7` and used by `npm run typecheck`.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
